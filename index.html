@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; img-src data:; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>PAD risk calculator | MALE or death after discharge</title>
+<meta name="description" content="Estimate the one-, two- and three-year risk of a first major adverse limb event or death after discharge following lower limb endovascular treatment. Research use only.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2310344a'/%3E%3Cpath d='M3 17h7l3-10 5 18 3-11 3 3h5' stroke='%238eecda' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#143247;--navy:#10344a;--teal:#006e69;--slate:#506678;--line:#d7e3e9;--pale:#e8f6f3;--paper:#f3f7f9;--warn:#9c3c1d}
+body{margin:0;color:var(--ink);background:var(--paper);font:1rem/1.55 "Segoe UI",Arial,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,p,fieldset{margin:0}
+button,input,select{font:inherit;color:inherit}
+button,select,summary,label:has(input[type=radio]){cursor:pointer}
+button{border:1px solid var(--line);border-radius:8px;background:white;font-weight:600;padding:8px 15px;transition:background .15s}
+button:hover{background:#edf6f7}
+button:focus-visible,summary:focus-visible{outline:3px solid #00877c;outline-offset:3px}
+.wrap{max-width:1250px;margin:auto;width:94%}
+header{background:var(--navy);color:#fff;border-bottom:3px solid #2aa698}
+header .wrap,.row,.toolbar,.chips,.labhead,.brand,.topline,.times,.result-head,.key{display:flex;align-items:center}
+header .wrap{padding:21px 0;justify-content:space-between;gap:16px}
+.brand{gap:17px}.brand svg{flex-shrink:0;width:54px;height:54px}
+h1{font-size:clamp(1.35rem,2.35vw,1.85rem);line-height:1.3;letter-spacing:.015em}
+header p{margin-top:5px;color:#d1e4ed;font-size:.94rem}
+.mark{text-align:right;font-weight:600;white-space:nowrap;font-size:.91rem;color:#b2ede1;letter-spacing:.03em}
+.mark span{display:block;color:#bfd1dc;font-weight:400;font-size:.83rem;margin-top:4px}
+.toolbar{justify-content:space-between;gap:12px;flex-wrap:wrap;margin:20px 0 17px}
+.chips{gap:9px;flex-wrap:wrap;font-size:.94rem}
+.chips strong{margin-right:5px}
+button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+#reset{display:inline-flex;align-items:center;gap:6px;background:transparent;border-color:transparent;color:#425b6c;padding:6px;font-size:.93rem}
+#reset:hover{background:#e3ebef}
+main{display:grid;grid-template-columns:minmax(0,1.56fr) minmax(350px,1fr);align-items:start;gap:22px}
+.card,.risk{background:white;border:1px solid var(--line);border-radius:16px;box-shadow:0 3px 9px #18394c05}
+.card{padding:22px 25px}
+h2{font-size:1.13rem;font-weight:660;display:flex;align-items:center;gap:10px}
+h2 svg{width:22px;height:22px;color:var(--teal)}
+.topline,.labhead,.result-head{justify-content:space-between;gap:6px;flex-wrap:wrap}
+.small,.muted{font-size:.9rem;color:var(--slate)}
+#counts{color:var(--teal);font-weight:600;font-size:.94rem}
+.grid{display:grid;gap:16px 17px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:16px}
+.conditions,.labs{grid-template-columns:repeat(3,minmax(0,1fr))}
+.field{min-width:0;padding:0;border:0}
+.field>label,.field legend,.groupname{display:block;padding:0;font-weight:600;font-size:.94rem;line-height:1.5;margin-bottom:6px}
+.control,.options{border-radius:8px;border:1px solid #bdcfd9;display:flex;height:43px;align-items:center;background:#fcfdfe;position:relative}
+.control:focus-within,.options:focus-within{outline:3px solid #bce5df;border-color:var(--teal)}
+input[type=text],select{background:transparent;width:100%;border:none;outline:none;padding:0 11px;height:100%;min-width:0;line-height:1.3}
+select{appearance:none;-webkit-appearance:none;padding-right:30px}
+.select:after{position:absolute;right:15px;top:14px;pointer-events:none;content:'';width:7px;height:7px;transform:rotate(45deg);border-right:2px solid #416575;border-bottom:2px solid #416575}
+select:invalid,input::placeholder{color:#687c89}
+select option{color:var(--ink)}
+.unit{font-size:.875rem;white-space:nowrap;line-height:1.3;color:var(--slate);padding-right:10px}
+.options{padding:3px;background:#f4f7fa;gap:3px}
+.choice{flex:1;position:relative;height:100%}
+.choice input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.choice span{display:grid;place-items:center;height:100%;font-size:.94rem;border-radius:5px;color:#445d6b;border:1px solid transparent}
+.choice input:checked+span{background:#d9efeb;color:#005d57;font-weight:660;border-color:#a5d6cc}
+.choice input:focus-visible+span{outline:2px solid var(--teal)}
+.bad .control{border-color:#ba4e31}
+.error{display:block;color:var(--warn);font-size:.86rem;margin-top:3px}.error:empty{display:none}
+.labhead{border-top:1px solid #dce6ea;padding-top:19px;margin-top:21px}
+.derived{display:flex;flex-wrap:wrap;align-items:center;background:#f1f7f8;margin-top:20px;padding:13px 15px;gap:8px 23px;border-radius:9px;font-size:.94rem}
+.derived b{font-size:1.06rem;margin-left:6px}
+.note{margin:13px 0 0}
+aside{display:grid;gap:16px}
+.risk{overflow:hidden;background:white}
+.hero{background:#123952;color:white;padding:21px 24px 22px}
+.result-head{font-weight:600;font-size:1rem}
+#mode{font-size:.89rem;color:#bfe7e1;font-weight:400}
+.riskline{display:flex;align-items:center;flex-wrap:wrap;gap:16px;margin:8px 0 13px}
+#major{font-size:clamp(2.8rem,4.1vw,3.5rem);letter-spacing:-.035em;line-height:1.2;font-weight:650}
+#major .percent{font-size:.56em;margin-left:4px}
+#band{font-size:1rem;font-weight:650;border-radius:7px;padding:5px 12px;background:#dfe9ef;color:var(--ink)}
+#band[data-i="0"]{background:#bcecdf;color:#084d48}
+#band[data-i="1"]{background:#ffdfa0;color:#573707}
+#band[data-i="2"]{background:#ffd2c7;color:#7e2b1a}
+.scale{height:9px;display:flex;gap:0;position:relative;margin:19px 0 0}
+.scale i:first-child{border-radius:6px 0 0 6px;background:#76d7c3;width:var(--p20)}
+.scale i:nth-child(2){background:#ffc967;width:calc(var(--p80) - var(--p20))}
+.scale i:nth-child(3){border-radius:0 6px 6px 0;background:#fb9b83;flex:1}
+#marker{position:absolute;top:-4px;box-shadow:0 0 0 2px #123952;border:3px solid white;width:17px;height:17px;border-radius:50%;background:#123952;transform:translateX(-50%)}
+.ticks{position:relative;height:26px;margin-top:6px;color:#d9e8f0;font-size:.83rem}.ticks span{position:absolute}.ticks span:nth-child(2){left:var(--p20);transform:translateX(-50%)}.ticks span:nth-child(3){left:var(--p80);transform:translateX(-50%)}.ticks span:last-child{right:0}
+#interpret{color:#d8e9ef;font-size:.92rem;min-height:2.95em;margin-top:7px}
+.trend{padding:18px 24px 20px}.trend h2{font-size:1.04rem}
+.times{gap:13px;margin-top:13px;font-size:.98rem}
+.track{flex:1;background:#e9eff3;border-radius:4px;overflow:hidden;height:12px}
+.track i{display:block;height:100%;background:#438b9e;border-radius:4px;width:0}
+.times:last-of-type .track i{background:var(--teal)}
+.times b{text-align:right;width:4.9em}
+.footnote{padding:17px 21px;color:#435d6c;font-size:.94rem}
+.footnote strong{color:var(--ink)}.footnote p+p{margin-top:7px}
+details{margin:18px 0 0}
+details.card{padding:0}
+summary{border-radius:16px;padding:15px 23px;font-weight:650;color:var(--navy)}
+details[open] summary{border-bottom:1px solid var(--line)}
+.method{padding:17px 23px;font-size:.96rem;overflow-wrap:anywhere}
+.method p{margin-bottom:10px}
+.formula{background:#eef6f7;padding:10px 14px;border-radius:8px;color:#0c5157}
+table{width:100%;border-collapse:collapse;margin:14px 0;line-height:1.45}
+td,th{text-align:right;border-bottom:1px solid var(--line);padding:7px 8px}
+th{background:#f1f6f8}td:first-child,th:first-child{text-align:left}
+footer{padding:17px 0 29px;color:var(--slate);font-size:.88rem;display:flex;justify-content:space-between;gap:5px;flex-wrap:wrap}
+@media(max-width:1050px){main{grid-template-columns:minmax(0,1.5fr) minmax(329px,1fr);gap:14px}.labs{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:19px}.hero,.trend{padding:19px}.grid{gap:13px}.conditions{gap:9px}}
+@media(max-width:840px){main{display:block}aside{margin-top:14px}.mark{display:none}.brand svg{width:38px;height:38px}.brand{gap:12px}.wrap{width:94%}header .wrap{padding:17px 0}#major{font-size:3rem}.toolbar{margin:15px 0}.hero{padding:21px}#interpret{min-height:0}.footnote{padding:16px}}
+@media(max-width:560px){.card{border-radius:12px;padding:16px 14px}.toolbar{gap:8px}.chips{gap:6px}.chips strong{width:100%;padding-bottom:3px}.chips button{padding:7px 10px}.toolbar{position:relative}#reset{position:absolute;top:-5px;right:0}.field>label,.field legend,.groupname{font-size:.9rem}.grid{gap:13px 10px}.conditions{grid-template-columns:1fr;margin-top:14px;gap:9px}.conditions .field{display:grid;grid-template-columns:1fr 53%;align-items:center}.conditions .groupname{margin:0}.options{height:39px}.unit{font-size:.82rem;padding-right:7px}input[type=text],select{padding-left:8px}select{font-size:.93rem;padding-right:23px}.select:after{right:10px}.derived{gap:6px 13px;padding:10px}.derived .small{width:100%}.method{padding:13px}.method table{font-size:.83rem}.method th,.method td{padding:6px 3px}header p{font-size:.87rem}.brand svg{display:none}.small{font-size:.875rem}.note{line-height:1.65}.topline h2,.labhead h2{font-size:1.05rem}.chips button{font-size:.94rem}}
+@media(max-width:365px){.grid:not(.conditions){grid-template-columns:1fr}}
+@media print{header, .hero{print-color-adjust:exact;-webkit-print-color-adjust:exact}.toolbar,footer{display:none}.wrap{width:100%}aside,.risk,section,.field{break-inside:avoid}details{break-before:page}}
+header p{max-width:53rem;line-height:1.45}header .mark span{font-size:.875rem}
+.grid>div{display:flex;flex-direction:column;justify-content:flex-end}.grid{align-items:start}.field{width:100%}
+input[type=text]{font-variant-numeric:tabular-nums}
+#basic{align-items:end}.control,.options{min-height:43px}
+#counts{font-size:.875rem}.derived .small{font-weight:600}
+.footnote p{line-height:1.5}.footnote p+p{margin-top:11px}.footnote strong{font-weight:650}
+.footnote b{color:var(--teal)}.ticks{font-size:.875rem}
+#mode{letter-spacing:.01em}.jump{display:none}
+#band{font-size:.96rem}.result-head{font-size:1.06rem}
+.method p{max-width:87ch}.method h3{margin:1.2em 0 .35em;font-size:1rem}
+.method table{font-variant-numeric:tabular-nums}.hscroll{max-width:100%;overflow-x:auto}
+.hscroll td:first-child{white-space:normal;overflow-wrap:normal}.hscroll td:last-child,.hscroll th:last-child{white-space:nowrap}
+@media(max-width:460px){.method .hscroll td:last-child{font-size:.8rem;letter-spacing:-.02em}.method .hscroll td:first-child{hyphens:auto;overflow-wrap:anywhere}}
+@media(max-width:840px){.jump{display:inline-block;margin-top:10px;color:var(--teal);font-weight:600}.brand h1{font-size:1.45rem}.brand p{font-size:.92rem}.footnote{padding:18px}.hero{scroll-margin-top:12px}}
+@media(max-width:600px){.toolbar{column-gap:6px}.chips strong{font-size:.9rem}.chips button{padding:7px 10px}.labhead{align-items:flex-start;flex-direction:column}.conditions .field{display:grid}.conditions .groupname{align-self:center}.ticks{font-size:.81rem}.mark{display:none}.method{font-size:1rem}.topline{row-gap:3px}.topline h2{font-size:1rem}#counts{font-size:.875rem}.hero{padding:17px}.unit{font-size:.875rem}.result-head{align-items:flex-start}#mode{font-size:.875rem}.grid.labs{align-items:start}.method table{font-size:.875rem}}
+@media(max-width:480px){#basic{grid-template-columns:1fr}.chips{width:100%}.chips button{flex:1;padding:7px 3px}.hero .riskline{gap:9px}.riskline #major{font-size:2.5rem}#band{font-size:.91rem;padding:5px 7px}}
+@media(max-width:365px){.ticks{font-size:.75rem}.chips strong{font-size:.85rem}#reset{font-size:.875rem}}
+</style></head>
+<body>
+<header><div class="wrap">
+<div class="brand">
+<svg viewBox="0 0 56 56" fill="none" aria-hidden="true"><rect x="1" y="1" width="54" height="54" rx="16" stroke="#6ab8b7" stroke-width="1.6"/><path d="M7 29h11l5-14 8 26 5-18 4 6h9" stroke="#8eecda" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>
+<div><h1>PAD risk calculator</h1><p>Risk of a first major adverse limb event (MALE) or death after discharge following lower limb endovascular treatment for peripheral artery disease.</p></div></div>
+<div class="mark">Research use only<span>11-predictor ridge Cox model</span></div>
+</div></header>
+<div class="wrap">
+<div class="toolbar"><div class="chips" role="group" aria-label="Load a fictional case"><strong>Fictional cases</strong>
+<button type="button" data-case="0">Case A</button><button type="button" data-case="1">Case B</button><button type="button" data-case="2">Case C</button></div>
+<button type="button" id="reset"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 9a7 7 0 1 1 1 5M3 4v5h5"/></svg>Clear inputs</button></div>
+<main>
+<section class="card" aria-label="Model inputs">
+<div class="topline"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2"/></svg>Clinical history</h2><span id="counts"></span></div>
+<div id="basic" class="grid"></div><div id="conditions" class="grid conditions"></div>
+<div class="labhead"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M8 3h8M9 3v6L3.5 19A1.5 1.5 0 0 0 5 21h14a1.5 1.5 0 0 0 1.4-2L15 9V3M7.5 13h9"/></svg>Laboratory measurements</h2><span class="small">Use absolute cell counts.</span></div>
+<div id="labs" class="grid labs"></div>
+<div class="derived"><span class="small">Derived indices</span><span>SII <b id="sii">—</b></span><span>PNI <b id="pni">—</b></span></div>
+<p class="small note">Clear the example before entering new values. All 13 inputs are required. Estimates update automatically.</p><a class="jump" href="#results">View risk estimates</a>
+</section>
+<aside>
+<section class="risk" aria-label="Risk estimates" id="results" tabindex="-1" aria-live="polite" aria-atomic="true">
+<div class="hero"><div class="result-head">3-year risk<span id="mode"></span></div>
+<div class="riskline"><span id="major">—</span><span id="band">Incomplete</span></div>
+<div class="scale" aria-hidden="true"><i></i><i></i><i></i><span id="marker" hidden></span></div>
+<div class="ticks" aria-hidden="true"><span>0%</span><span id="p20"></span><span id="p80"></span><span>100%</span></div>
+<p id="interpret"></p></div>
+<div class="trend"><h2>Cumulative risk after discharge</h2>
+<div id="timebars"></div></div>
+</section>
+<section class="card footnote">
+<p><strong>Risk groups.</strong> The 20th and 80th percentiles of predicted 3-year risk in the development cohort define the three groups. These cut points describe prognosis and do not set treatment thresholds.</p>
+<p><strong>Research use only.</strong> This model has not been shown to improve clinical outcomes. Do not use it to decide treatment or follow-up.</p>
+</section>
+</aside>
+</main>
+<details class="card" id="math"><summary>Input definitions and model equation</summary>
+<div class="method">
+<p>This calculator estimates the probability of the first MALE or death from any cause by 365, 730 and 1,095 days after discharge. In this study, MALE included repeat lower limb revascularisation, major or minor lower limb amputation, and acute limb ischaemia.</p>
+<h3>Clinical inputs</h3>
+<p>Use information available at discharge. Enter age in years and the Barthel index recorded at admission. Select the preoperative Rutherford category. Choose “Grade unknown” only for documented hypertension of unknown grade. COPD stands for chronic obstructive pulmonary disease.</p>
+<p>Use absolute blood counts in 10⁹/L and albumin in g/L. The calculator does not impute missing values. Enter only de-identified values and check the units.</p>
+<p>Systemic immune-inflammation index (SII) = neutrophils × platelets / lymphocytes.<br>Prognostic nutritional index (PNI) = albumin + 5 × lymphocytes.</p>
+<h3>Risk equation</h3>
+<p class="formula">Linear predictor (LP) = sum of the 15 coded terms multiplied by their respective coefficients.<br>Risk(t) = 1 − exp[−H₀(t) × exp(LP − <span id="center"></span>)]</p>
+<p id="baselines"></p><p id="cutpoints"></p>
+<div class="hscroll" tabindex="0" role="region" aria-label="Model coefficients"><table><thead><tr><th scope="col">Model term</th><th scope="col">Coefficient</th></tr></thead><tbody id="termRows"></tbody></table></div>
+<p class="small">Reference categories are no hypertension, Rutherford grade 0–2 and absence of each recorded condition. The calculator uses full precision. Coefficients are prediction weights and cannot establish causal effects.</p>
+</div></details>
+<footer><span>Calculations run in your browser. The calculator does not store or send your inputs.</span><span>Peripheral artery disease · Research use only</span></footer>
+</div>
+<noscript>Enable JavaScript to run this calculator locally.</noscript>
+<script id="kernel">
+'use strict';
+const MODEL={"beta": {"age": 0.02027437602384, "ht1": 0.105164510917959, "ht2": 0.29652784950578, "ht3": 0.0476957926953755, "ht4": -0.0997558044438787, "diabetes_binary": 0.166934205669528, "copd_raw": -0.388139134850782, "heart_failure": 0.37828246410745, "ruth1": 0.104825227321794, "ruth2": 0.367186835560242, "barthel_x": -0.689770694472996, "ldl": 0.0182750388952518, "sii_x": 0.0485367996416745, "fib": 0.164984864692608, "pni_x": -1.17089806556208}, "center": 0.63537122965581, "base": [0.188531045396683, 0.266263747161633, 0.362996302567561], "cuts": [0.21001289729685674, 0.4280354818864467]};
+const CASES=[{"age": 55, "ht_raw": 0, "diabetes_binary": 0, "copd_raw": 0, "heart_failure": 0, "ruth_group": 0, "barthel": 100, "ldl": 2.1, "neut": 3.4, "plt": 195, "lymph": 2.2, "fib": 2.65, "alb": 43}, {"age": 69, "ht_raw": 3, "diabetes_binary": 1, "copd_raw": 0, "heart_failure": 0, "ruth_group": 1, "barthel": 90, "ldl": 2.45, "neut": 4.5, "plt": 236, "lymph": 1.75, "fib": 3.2, "alb": 38}, {"age": 76, "ht_raw": 4, "diabetes_binary": 1, "copd_raw": 0, "heart_failure": 1, "ruth_group": 2, "barthel": 70, "ldl": 2.8, "neut": 5.9, "plt": 278, "lymph": 1.4, "fib": 4.2, "alb": 34}];
+const spec=[
+ ['age','Age','years',18,120],
+ ['barthel','Barthel index at admission','points',0,100],
+ ['ht_raw','Hypertension',['None','Grade unknown','Grade 1','Grade 2','Grade 3']],
+ ['ruth_group','Preoperative Rutherford grade',['0–2','3–4','5–6']],
+ ['diabetes_binary','Diabetes',['No','Yes']],
+ ['copd_raw','COPD',['No','Yes']],
+ ['heart_failure','Heart failure',['No','Yes']],
+ ['ldl','LDL cholesterol','mmol/L',0,30],
+ ['fib','Fibrinogen','g/L',0,30],
+ ['alb','Albumin','g/L',0,100],
+ ['neut','Neutrophils','10⁹/L',0,300],
+ ['lymph','Lymphocytes','10⁹/L',0,300],
+ ['plt','Platelets','10⁹/L',0,4000]
+];
+const terms=['Age (years)','Hypertension, grade unknown','Hypertension grade 1','Hypertension grade 2','Hypertension grade 3','Diabetes','COPD','Heart failure','Rutherford grade 3–4','Rutherford grade 5–6','(Barthel index + 5) / 100','LDL cholesterol','SII / 1000','Fibrinogen','PNI / 50'];
+function reason(key,v){
+ const [,,u,lo,hi]=spec.find(f=>f[0]===key);
+ if(typeof v!=='number'||!Number.isFinite(v))return 'Enter a number using a decimal point.';
+ if(Array.isArray(u))return Number.isInteger(v)&&v>=0&&v<u.length?'':'Check this category.';
+ if(key==='age'||key==='barthel')return v<lo||v>hi?'Enter '+lo+'–'+hi+' '+u+'.':'';
+ if(v<=0||v>hi)return 'Check units. Enter more than 0 and at most '+hi+'.';
+ return '';
+}
+function bandFor(r){return r<MODEL.cuts[0]?0:r<MODEL.cuts[1]?1:2}
+function predict(v){
+ for(const [k] of spec)if(reason(k,v[k]))throw Error(k);
+ const sii=v.neut*v.plt/v.lymph,pni=v.alb+5*v.lymph;
+ const x={age:v.age,diabetes_binary:v.diabetes_binary,copd_raw:v.copd_raw,heart_failure:v.heart_failure,
+          barthel_x:(v.barthel+5)/100,ldl:v.ldl,sii_x:sii/1000,fib:v.fib,pni_x:pni/50};
+ for(let i=1;i<=4;i++)x['ht'+i]=Number(v.ht_raw===i);
+ for(let i=1;i<=2;i++)x['ruth'+i]=Number(v.ruth_group===i);
+ const lp=Object.keys(MODEL.beta).reduce((a,k)=>a+x[k]*MODEL.beta[k],0);
+ const risk=MODEL.base.map(h=>-Math.expm1(-h*Math.exp(lp-MODEL.center)));
+ if(![sii,pni,lp,...risk].every(Number.isFinite))throw Error('Check the laboratory values.');
+ return {lp,risk,band:bandFor(risk[2]),sii,pni,x};
+}
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const groupNames=['Low risk','Intermediate risk','High risk'];
+const pc=x=>x<.00005?'<0.01':x>.99995?'>99.99':(x*100).toFixed(2);
+let current=0,sourceCase=0;
+const fields={},demo=[...document.querySelectorAll('[data-case]')];
+function labelNode(el,props,content){
+ const n=Object.assign(document.createElement(el),props);
+ if(content!=null)n.textContent=content;
+ return n;
+}
+for(const [k,name,u] of spec){
+ const radio=Array.isArray(u)&&u.length===2;
+ const tag=radio?'conditions':Array.isArray(u)||['age','barthel'].includes(k)?'basic':'labs';
+ const holder=labelNode('div',{className:'field',id:'field_'+k});
+ const body=labelNode('div',{className:radio?'options':'control'+(Array.isArray(u)?' select':'')});
+ holder.append(labelNode(radio?'span':'label',radio?{className:'groupname',id:'label_'+k}:{htmlFor:k},name));
+ if(radio){
+  body.setAttribute('role','radiogroup');body.setAttribute('aria-labelledby','label_'+k);
+  body.setAttribute('aria-required','true');
+  u.forEach((s,i)=>{
+   const label=labelNode('label',{className:'choice'});
+   label.append(labelNode('input',{type:'radio',name:k,value:String(i),id:k+i,required:true}),labelNode('span',{},s));
+   body.append(label);
+  });
+ }else if(Array.isArray(u)){
+  const el=labelNode('select',{id:k,required:true});
+  el.add(new Option('Select',''));
+  u.forEach((s,i)=>el.add(new Option(s,String(i))));
+  body.append(el);
+ }else{
+  const el=labelNode('input',{id:k,type:'text',inputMode:'decimal',autocomplete:'off',required:true,placeholder:'Enter',maxLength:18});
+  el.setAttribute('aria-describedby','unit_'+k+' err_'+k);
+  body.append(el,labelNode('span',{id:'unit_'+k,className:'unit'},u));
+ }
+ holder.append(body,labelNode('span',{className:'error',id:'err_'+k}));
+ $(tag).append(holder);
+ fields[k]={radio,holder,items:[...body.querySelectorAll('input,select')]};
+ for(const el of fields[k].items)el.addEventListener('input',()=>{current=null;refresh()});
+}
+for(let j=0;j<3;j++){
+ const row=labelNode('div',{className:'times'}),track=labelNode('div',{className:'track'});
+ track.append(labelNode('i',{id:'bar'+j}));
+ row.append(labelNode('span',{},'Year '+(j+1)),track,labelNode('b',{id:'val'+j},'—'));
+ $('timebars').append(row);
+}
+$('center').textContent=MODEL.center;
+$('baselines').textContent='The centred baseline cumulative hazards H₀(t) at 1, 2 and 3 years are '+MODEL.base.join(', ')+', respectively.';
+$('cutpoints').textContent='For the unrounded three-year probability, low risk is below '+MODEL.cuts[0]+', and high risk is at or above '+MODEL.cuts[1]+'. The remaining estimates are in the intermediate group.';
+Object.values(MODEL.beta).forEach((b,i)=>{
+ const row=labelNode('tr',{});
+ row.append(labelNode('td',{},terms[i]),labelNode('td',{},String(b)));
+ $('termRows').append(row);
+});
+for(const [i,k] of ['p20','p80'].entries()){
+ document.documentElement.style.setProperty('--'+k,MODEL.cuts[i]*100+'%');
+ $(k).textContent=pc(MODEL.cuts[i])+'%';
+}
+function fill(index){
+ sourceCase=index;
+ current=index;
+ const v=CASES[index]||{};
+ for(const [k,f] of Object.entries(fields)){
+  for(const el of f.items){
+   if(f.radio)el.checked=String(v[k])===el.value;
+   else el.value=v[k]??'';
+  }
+ }
+ refresh();
+}
+function refresh(){
+ let v={},issues=[],y=null,valid=0;
+ for(const [k,name] of spec){
+  const f=fields[k],el=f.items[0];
+  const a=f.radio?(f.items.find(node=>node.checked)?.value??''):el.value.trim();
+  const value=/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(a)?Number(a):NaN;
+  const message=a===''?'':reason(k,value);
+  if(a===''||message)issues.push(name);
+  else {v[k]=value;valid++}
+  f.holder.classList.toggle('bad',Boolean(message));
+  $('err_'+k).textContent=message;
+  el.setAttribute('aria-invalid',String(Boolean(message)));
+ }
+ if(valid===spec.length)try{y=predict(v)}catch(e){issues.push(e.message)}
+ demo.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===current)));
+ $('mode').textContent=sourceCase===null?'Custom inputs':'Case '+['A','B','C'][sourceCase]+(current===null?' (edited)':' · Fictional');
+ $('counts').textContent=valid+' of '+spec.length+' complete';
+ $('sii').textContent=y?y.sii.toFixed(2):'—';
+ $('pni').textContent=y?y.pni.toFixed(2):'—';
+ $('major').replaceChildren(document.createTextNode(y?pc(y.risk[2]):'—'));
+ if(y)$('major').append(labelNode('span',{className:'percent'},'%'));
+ $('band').textContent=y?groupNames[y.band]:'Incomplete';
+ $('band').dataset.i=y?String(y.band):'';
+ $('marker').hidden=!y;
+ if(y)$('marker').style.left=(y.risk[2]*100)+'%';
+ $('interpret').textContent=y?'Estimated probability of a first MALE or death from any cause within three years of discharge.':valid===0?'Complete all 13 fields or choose a fictional case.':'Check or complete '+issues.slice(0,3).join(', ')+(issues.length>3?' and '+(issues.length-3)+' more.':'.');
+ for(let j=0;j<3;j++){
+  $('bar'+j).style.width=(y?y.risk[j]*100:0)+'%';
+  $('val'+j).textContent=y?pc(y.risk[j])+'%':'—';
+ }
+}
+demo.forEach((b,i)=>b.addEventListener('click',()=>fill(i)));
+$('reset').addEventListener('click',()=>{fill(null);$('age').focus()});
+fill(0);
+</script>
+</body></html>
